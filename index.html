@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110d">
+<meta name="description" content="Learn coding with interactive lessons and challenges.">
+<title>CODE LEARNER | Learn. Code. Master.</title>
+
+<style>
+:root {
+  --bg:#07110d;
+  --green:#62ff9b;
+  --text:#effff4;
+  --muted:#9aaba1;
+  --panel:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.12);
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 0%,#183d2b,transparent 38%),
+    radial-gradient(ellipse at 90% 90%,#142c24,transparent 35%),
+    var(--bg);
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  padding:17px 5%;
+  background:rgba(7,17,13,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span,h1 span { color:var(--green); }
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+button {
+  cursor:pointer;
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:11px 16px;
+  font-weight:bold;
+  transition:.2s;
+}
+button:hover {
+  border-color:var(--green);
+  transform:translateY(-2px);
+}
+button.active,.primary {
+  background:var(--green);
+  color:#06120b;
+  border-color:var(--green);
+}
+
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:30px 20px 60px;
+}
+
+section { display:none; }
+section.active {
+  display:block;
+  animation:fade .3s ease;
+}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.hero,.card {
+  border:1px solid var(--border);
+  background:var(--panel);
+  backdrop-filter:blur(16px);
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:18px;
+  box-shadow:0 12px 35px rgba(0,0,0,.12);
+}
+
+.hero {
+  background:linear-gradient(
+    135deg,
+    rgba(98,255,155,.14),
+    rgba(255,255,255,.025)
+  );
+}
+
+h1 {
+  font-size:clamp(35px,6vw,60px);
+  margin:12px 0;
+}
+h2 { margin-top:25px; }
+
+p {
+  color:var(--muted);
+  line-height:1.65;
+}
+
+.eyebrow {
+  color:var(--green);
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:12px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;
+}
+
+.stat {
+  font-size:32px;
+  color:var(--green);
+  font-weight:900;
+}
+
+.progress {
+  height:9px;
+  background:#26352c;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress div {
+  height:100%;
+  width:0;
+  background:var(--green);
+  transition:.4s;
+}
+
+.lesson {
+  padding:0;
+  overflow:hidden;
+}
+.lesson>button {
+  width:100%;
+  text-align:left;
+  border:0;
+  border-radius:0;
+  padding:18px;
+}
+.lesson-content {
+  display:none;
+  padding:18px;
+}
+.lesson-content.show { display:block; }
+
+pre,textarea {
+  width:100%;
+  padding:15px;
+  border-radius:12px;
+  background:#030906;
+  color:#a9ffc3;
+  border:1px solid var(--border);
+  font-family:Consolas,monospace;
+  overflow:auto;
+}
+textarea {
+  min-height:170px;
+  resize:vertical;
+}
+
+iframe {
+  width:100%;
+  height:260px;
+  background:white;
+  border-radius:12px;
+  border:1px solid var(--border);
+}
+
+.option {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:10px 0;
+}
+#feedback {
+  color:var(--green);
+  font-weight:bold;
+  min-height:25px;
+}
+.small {
+  font-size:12px;
+  color:var(--muted);
+}
+footer {
+  text-align:center;
+  padding:25px;
+  border-top:1px solid var(--border);
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  nav { width:100%; }
+  nav button {
+    flex:1;
+    padding:9px 4px;
+    font-size:12px;
+  }
+  main { padding:20px 13px; }
+  .hero,.card { padding:19px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CODE <span>LEARNER</span></div>
+  <nav>
+    <button class="active" data-page="home">Home</button>
+    <button data-page="learn">Learn</button>
+    <button data-page="quiz">Quiz</button>
+    <button data-page="playground">Code</button>
+    <button data-page="profile">Profile</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME PAGE -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="eyebrow">WELCOME TO YOUR CODING JOURNEY</div>
+    <h1>Learn. Code.<br><span>Master.</span></h1>
+    <p>Build your coding skills, complete lessons, earn XP and unlock achievements.</p>
+    <button class="primary" onclick="showPage('learn')">Start Learning →</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <p>YOUR XP</p>
+      <div class="stat" id="homeXP">0</div>
+    </div>
+    <div class="card">
+      <p>LESSONS COMPLETED</p>
+      <div class="stat" id="homeLessons">0</div>
+    </div>
+    <div class="card">
+      <p>YOUR LEVEL</p>
+      <div class="stat" id="homeLevel">1</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Learning Progress</h3>
+    <div class="progress"><div id="homeProgress"></div></div>
+    <p id="progressText">0% completed</p>
+  </div>
+</section>
+
+<!-- LEARNING PAGE -->
+<section id="learn">
+  <div class="hero">
+    <div class="eyebrow">LEARNING ZONE</div>
+    <h1>Explore <span>Lessons.</span></h1>
+    <p>Choose a programming language and start learning.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>🐍 Python</h2>
+      <p>Learn programming fundamentals.</p>
+      <div class="progress"><div id="pythonProgress"></div></div>
+      <span class="small" id="pythonCount">0/3 completed</span>
+    </div>
+    <div class="card">
+      <h2>🌐 HTML & CSS</h2>
+      <p>Learn website development.</p>
+      <div class="progress"><div id="webProgress"></div></div>
+      <span class="small" id="webCount">0/2 completed</span>
+    </div>
+  </div>
+
+  <h2>🐍 Python Fundamentals</h2>
+
+  <div class="lesson card">
+    <button onclick="toggleLesson('l1')">01 · First Python Program</button>
+    <div class="lesson-content" id="l1">
+      <p>The print() function displays information on the screen.</p>
+      <pre>print("Hello, World!")</pre>
+      <p>Output: Hello, World!</p>
+      <button class="primary" onclick="completeLesson('p1')">Complete Lesson ✓</button>
+    </div>
+  </div>
+
+  <div class="lesson card">
+    <button onclick="toggleLesson('l2')">02 · Variables</button>
+    <div class="lesson-content" id="l2">
+      <p>Variables store information in a program.</p>
+      <pre>name = "Alex"
+age = 16
+print(name)
+print(age)</pre>
+      <button class="primary" onclick="completeLesson('p2')">Complete Lesson ✓</button>
+    </div>
+  </div>
+
+  <div class="lesson card">
+    <button onclick="toggleLesson('l3')">03 · Taking Input</button>
+    <div class="lesson-content" id="l3">
+      <p>The input() function receives information from a user.</p>
+      <pre>name = input("Enter your name: ")
+print("Welcome", name)</pre>
+      <button class="primary" onclick="completeLesson('p3')">Complete Lesson ✓</button>
+    </div>
+  </div>
+
+  <h2>🌐 Web Development</h2>
+
+  <div class="lesson card">
+    <button onclick="toggleLesson('l4')">04 · First HTML Page</button>
+    <div class="lesson-content" id="l4">
+      <p>HTML creates the structure of a webpage.</p>
+      <pre>&lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;p&gt;My first website!&lt;/p&gt;</pre>
+      <button class="primary" onclick="completeLesson('w1')">Complete Lesson ✓</button>
+    </div>
+  </div>
+
+  <div class="lesson card">
+    <button onclick="toggleLesson('l5')">05 · CSS Styling</button>
+    <div class="lesson-content" id="l5">
+      <p>CSS controls the appearance of a webpage.</p>
+      <pre>h1 {
+  color: green;
+  text-align: center;
+}</pre>
+      <button class="primary" onclick="completeLesson('w2')">Complete Lesson ✓</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ PAGE -->
+<section id="quiz">
+  <div class="hero">
+    <div class="eyebrow">TEST YOUR KNOWLEDGE</div>
+    <h1>Quick <span>Quiz.</span></h1>
+    <p>Answer the questions and earn XP.</p>
+  </div>
+
+  <div class="card">
+    <h3 id="question">Question 1</h3>
+    <div id="options"></div>
+    <div id="feedback"></div>
+    <button class="primary" id="nextQuestion"
+      onclick="nextQ()" disabled>
+      Next Question →
+    </button>
+    <p class="small" id="quizCount">Question 1 of 3</p>
+  </div>
+</section>
+
+<!-- CODING PLAYGROUND -->
+<section id="playground">
+  <div class="hero">
+    <div class="eyebrow">PRACTICE WORKSPACE</div>
+    <h1>Code <span>Playground.</span></h1>
+    <p>Write HTML and CSS and see your webpage instantly.</p>
+  </div>
+
+  <div class="card">
+    <h3>HTML + CSS Editor</h3>
+
+    <textarea id="htmlCode" spellcheck="false"><h1>Hello, Coder!</h1>
+<p>Welcome to my first webpage.</p>
+
+<style>
+body {
+  background: #101b15;
+  color: #62ff9b;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+</style></textarea>
+
+    <button class="primary" onclick="runHTML()">▶️ Run Code</button>
+
+    <h3>Live Preview</h3>
+    <iframe id="preview" title="Code preview"
+      sandbox="allow-scripts"></iframe>
+  </div>
+
+  <div class="card">
+    <h3>Python Example</h3>
+    <pre>name = "Coder"
+print("Welcome", name)</pre>
+    <p class="small">Python execution will be added in a future version.</p>
+  </div>
+</section>
+
+<!-- PROFILE PAGE -->
+<section id="profile">
+  <div class="hero">
+    <div class="eyebrow">YOUR CODING PROFILE</div>
+    <h1>Coder <span>Dashboard.</span></h1>
+    <p>Track your coding journey and achievements.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <p>TOTAL XP</p>
+      <div class="stat" id="profileXP">0</div>
+    </div>
+    <div class="card">
+      <p>YOUR LEVEL</p>
+      <div class="stat" id="profileLevel">1</div>
+    </div>
+    <div class="card">
+      <p>LESSONS</p>
+      <div class="stat" id="profileLessons">0/5</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Achievements</h2>
+    <p id="badges">🔒 First Lesson · 🔒 Quiz Starter · 🔒 Coding Explorer</p>
+    <button onclick="resetProgress()">Reset Progress</button>
+  </div>
+</section>
+<!-- JAVASCRIPT -->
+<script>
+const $ = id => document.getElementById(id);
+
+let data;
+
+try {
+  data = JSON.parse(
+    localStorage.getItem("codeLearnerData")
+  ) || {
+    xp: 0,
+    done: [],
+    quizDone: false,
+    explored: false
+  };
+} catch {
+  data = {
+    xp: 0,
+    done: [],
+    quizDone: false,
+    explored: false
+  };
+}
+
+function save() {
+  localStorage.setItem(
+    "codeLearnerData",
+    JSON.stringify(data)
+  );
+  updateUI();
+}
+
+// NAVIGATION
+function showPage(page) {
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  $(page).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+  });
+
+  if (page === "playground") {
+    runHTML();
+    data.explored = true;
+    save();
+  }
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+// LESSONS
+function toggleLesson(id) {
+  $(id).classList.toggle("show");
+}
+
+function completeLesson(id) {
+  if (!data.done.includes(id)) {
+    data.done.push(id);
+    data.xp += 20;
+    save();
+    alert("Lesson completed! +20 XP 🎉");
+  } else {
+    alert("You already completed this lesson!");
+  }
+}
+
+// PROGRESS
+function updateUI() {
+  const count = data.done.length;
+  const percent = count / 5 * 100;
+  const level = Math.floor(data.xp / 100) + 1;
+
+  $("homeXP").textContent = data.xp;
+  $("profileXP").textContent = data.xp;
+
+  $("homeLessons").textContent = count;
+  $("profileLessons").textContent = count + "/5";
+
+  $("homeLevel").textContent = level;
+  $("profileLevel").textContent = level;
+
+  $("homeProgress").style.width = percent + "%";
+  $("progressText").textContent =
+    Math.round(percent) + "% completed";
+
+  const pythonCount =
+    data.done.filter(id => id.startsWith("p")).length;
+
+  const webCount =
+    data.done.filter(id => id.startsWith("w")).length;
+
+  $("pythonProgress").style.width =
+    pythonCount / 3 * 100 + "%";
+
+  $("webProgress").style.width =
+    webCount / 2 * 100 + "%";
+
+  $("pythonCount").textContent =
+    pythonCount + "/3 completed";
+
+  $("webCount").textContent =
+    webCount + "/2 completed";
+
+  $("badges").textContent =
+    (count >= 1 ? "🏅 First Lesson" : "🔒 First Lesson") +
+    " · " +
+    (data.quizDone ? "🏆 Quiz Starter" : "🔒 Quiz Starter") +
+    " · " +
+    (data.explored ? "💻 Coding Explorer" : "🔒 Coding Explorer");
+}
+
+// QUIZ
+const questions = [
+  {
+    question: "Which function displays output in Python?",
+    options: ["input()", "print()", "show()", "display()"],
+    answer: 1
+  },
+  {
+    question: "Which language structures a webpage?",
+    options: ["Python", "C++", "HTML", "Java"],
+    answer: 2
+  },
+  {
+    question: "Which language styles a webpage?",
+    options: ["CSS", "Python", "SQL", "C"],
+    answer: 0
+  }
+];
+
+let qIndex = 0;
+let answered = false;
+let quizScore = 0;
+
+function loadQuestion() {
+  const q = questions[qIndex];
+
+  $("question").textContent = q.question;
+  $("options").innerHTML = "";
+  $("feedback").textContent = "";
+  $("nextQuestion").disabled = true;
+
+  $("quizCount").textContent =
+    "Question " + (qIndex + 1) +
+    " of " + questions.length;
+
+  answered = false;
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = option;
+
+    button.onclick = () => selectAnswer(index);
+
+    $("options").appendChild(button);
+  });
+}
+
+function selectAnswer(index) {
+  if (answered) return;
+
+  answered = true;
+
+  const correct = questions[qIndex].answer;
+
+  if (index === correct) {
+    $("feedback").textContent = "Correct! +10 XP 🎉";
+    quizScore++;
+    data.xp += 10;
+    save();
+  } else {
+    $("feedback").textContent =
+      "Not quite! Correct answer: " +
+      questions[qIndex].options[correct];
+  }
+
+  $("nextQuestion").disabled = false;
+}
+
+function nextQ() {
+  if (!answered) return;
+
+  qIndex++;
+
+  if (qIndex >= questions.length) {
+    $("question").textContent = "Quiz completed!";
+    $("options").innerHTML = "";
+
+    $("feedback").textContent =
+      "Your score: " + quizScore +
+      "/" + questions.length;
+
+    $("nextQuestion").textContent = "Restart Quiz";
+
+    if (!data.quizDone) {
+      data.quizDone = true;
+      save();
+    }
+
+    $("nextQuestion").onclick = restartQuiz;
+    $("nextQuestion").disabled = false;
+    return;
+  }
+
+  loadQuestion();
+}
+
+function restartQuiz() {
+  qIndex = 0;
+  quizScore = 0;
+
+  $("nextQuestion").textContent = "Next Question →";
+  $("nextQuestion").onclick = nextQ;
+
+  loadQuestion();
+}
+
+// HTML PLAYGROUND
+function runHTML() {
+  const code = $("htmlCode").value;
+
+  $("preview").srcdoc = code;
+}
+
+// RESET
+function resetProgress() {
+  const confirmReset = confirm(
+    "Are you sure you want to reset all progress?"
+  );
+
+  if (!confirmReset) return;
+
+  data = {
+    xp: 0,
+    done: [],
+    quizDone: false,
+    explored: false
+  };
+
+  save();
+  alert("Progress reset!");
+}
+
+// START APPLICATION
+updateUI();
+loadQuestion();
+</script>
+
+</main>
+
+<footer>
+  <div class="logo">CODE <span>LEARNER</span></div>
+  <p>Learn. Code. Master.</p>
+  <p class="small">Keep learning. Keep building. Keep growing.</p>
+</footer>
+
+</body>
+</html>
